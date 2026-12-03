@@ -3,8 +3,6 @@ import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import Navbar from "@/components/shared/NavBar";
 import { Toaster } from "@/components/ui/sonner";
-// import Navbar from "@/components/home/shared/navBar";
-
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -37,12 +35,12 @@ export default function RootLayout({ children }) {
 
           <main>
             {children}
+           
           </main>
-
-          
-        </ThemeProvider>
-
-       <Toaster
+        
+        
+         
+          <Toaster
         position="top-right"
         toastOptions={{
           classNames: {
@@ -51,6 +49,13 @@ export default function RootLayout({ children }) {
           },
         }}
       />
+       
+        </ThemeProvider>
+
+   
+      
+
+     
       </body>
     </html>
   );
