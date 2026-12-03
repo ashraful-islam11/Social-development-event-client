@@ -1,7 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
-import Navbar from "@/components/home/shared/NavBar";
+import Navbar from "@/components/shared/NavBar";
 // import Navbar from "@/components/home/shared/navBar";
 
 const geistSans = Geist({
