@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import Navbar from "@/components/shared/NavBar";
+import { Toaster } from "@/components/ui/sonner";
 // import Navbar from "@/components/home/shared/navBar";
 
 const geistSans = Geist({
@@ -40,6 +41,16 @@ export default function RootLayout({ children }) {
 
           
         </ThemeProvider>
+
+       <Toaster
+        position="top-right"
+        toastOptions={{
+          classNames: {
+            success:
+              "bg-green-300 dark:bg-emerald-950 border-2 border-green-500 text-green-900 dark:text-emerald-100",
+          },
+        }}
+      />
       </body>
     </html>
   );
