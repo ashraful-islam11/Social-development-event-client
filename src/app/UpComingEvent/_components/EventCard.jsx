@@ -71,6 +71,8 @@ const EventsExplorer = ({ result }) => {
     setSearchQuery('');
   };
 
+  console.log(result, 'ki disse ')
+
   return (
     <section className="w-full bg-slate-50/70 dark:bg-slate-950 text-slate-800 dark:text-slate-200 py-8 sm:py-10 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -184,10 +186,10 @@ const EventsExplorer = ({ result }) => {
                       </div>
 
                       <Link
-                        href={eventHref}
+                        href={`/UpComingEvent/${event._id}`}
                         className="w-full py-2.5 px-4 rounded-xl bg-[#102B7B] hover:bg-[#16389e] dark:bg-[#102B7B] dark:hover:bg-blue-700 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-sm shadow-[#102B7B]/20 transition-all duration-200"
                       >
-                        <span>View Event</span>
+                        <span >View Event</span>
                         <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                       </Link>
                     </div>

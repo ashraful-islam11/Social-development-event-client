@@ -49,7 +49,7 @@ export default function Navbar() {
             // asChild
             className="h-10 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90"
           >
-            <Link href="/login" className="flex items-center gap-2">
+            <Link href="/sign-in" className="flex items-center gap-2">
               <LogIn className="h-4 w-4" />
               <span>Login</span>
             </Link>
