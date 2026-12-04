@@ -10,6 +10,7 @@ const eventDetailsPage = async ({params}) => {
     return (
         <div>
             <h2> Event details page </h2>
+            <p> event details page is start </p>
             
         </div>
     );
