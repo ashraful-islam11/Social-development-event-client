@@ -122,8 +122,21 @@ const CreateEventPage = () => {
       // এখানে আপনার Express API তে POST রিকোয়েস্ট পাঠাবেন
       // await fetch('http://localhost:5000/events', { method: 'POST', ... })
 
-      toast.success('Community event published successfully!');
-      setFormData({
+      const response = await fetch(`${process.env.NEXT_PUBLIC_SOCIAL_DEVELOPMENT_SERVER_BASE_URL}/socialEvent`,{
+           method: 'POST',
+           headers: {
+             'Content-Type': 'application/json'
+           },
+           body: JSON.stringify(payload)      
+      })
+      const result = await response.json() ;
+      console.log(result);
+
+      if(result.acknowledged){
+           toast.success('Community event published successfully!');
+     
+      }
+        setFormData({
         title: '',
         type: 'Donation',
         date: '',
@@ -131,6 +144,9 @@ const CreateEventPage = () => {
         thumbnail: '',
         description: '',
       });
+
+
+   
     } catch (error) {
       toast.error('Failed to publish event. Please try again.');
     } finally {
