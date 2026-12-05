@@ -16,6 +16,8 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useSession } from '@/lib/auth-client';
+import { useRouter } from 'next/navigation';
+// import { useRouter } from 'next/router';
 
 const CreateEventPage = () => {
 
@@ -27,6 +29,8 @@ const CreateEventPage = () => {
 
   const organizerInfo =[user?.name, user?.image] 
   console.log(organizerInfo);
+
+   const router = useRouter()
 
   // আজকের তারিখ YYYY-MM-DD ফরম্যাটে (ক্যালেন্ডারের min অ্যাট্রিবিউটের জন্য)
   const [todayStr, setTodayStr] = useState('');
@@ -146,6 +150,8 @@ const CreateEventPage = () => {
 
       if(result.acknowledged){
            toast.success('Community event published successfully!');
+           router.push('/UpComingEvent')
+
      
       }
         setFormData({

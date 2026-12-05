@@ -9,30 +9,50 @@ import { useRouter } from "next/navigation";
 
 export default function SignInPage() {
   const [showPassword, setShowPassword] = useState(false);
-  const router = useRouter()
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+  const router = useRouter();
 
-  const handleSignIn = async (e)=> {
-            e.preventDefault() 
+  const handleSignIn = async (e) => {
+    e.preventDefault();
 
-          const formData = new FormData(e.target)
-          const user = Object.fromEntries(formData.entries())
-         
+    const formData = new FormData(e.target);
+    const user = Object.fromEntries(formData.entries());
 
-          const {data, error} = await signIn.email({
-            ...user 
-          })
+    const { data, error } = await signIn.email({
+      ...user,
+    });
 
-          if(data){
-            toast.success(`welcome back ${user.email}`)
-            console.log(data ,'ki dicche ei datay');
-            router.push('/UpComingEvent')
-          }
+    if (data) {
+      toast.success(`welcome back ${user.email}`);
+      console.log(data, "ki dicche ei datay");
+      router.push("/UpComingEvent");
+    }
 
-          if(error){
-            toast.error('invalid email or password');
-            console.log(error);
-          }
-  }
+    if (error) {
+      toast.error("invalid email or password");
+      console.log(error);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    try {
+      setIsGoogleLoading(true);
+      const { error } = await signIn.social({
+        provider: "google",
+        callbackURL: "/UpComingEvent",
+      });
+
+      if (error) {
+        toast.error(error.message || "Google sign-in failed");
+        console.log(error);
+        setIsGoogleLoading(false);
+      }
+    } catch (err) {
+      toast.error("Something went wrong with Google sign-in");
+      console.log(err);
+      setIsGoogleLoading(false);
+    }
+  };
 
   return (
     <div className="flex min-h-[85vh] items-center justify-center bg-slate-50 px-4 py-12 dark:bg-slate-950">
@@ -71,7 +91,7 @@ export default function SignInPage() {
               <input
                 id="email"
                 type="email"
-                name= "email"
+                name="email"
                 placeholder="name@example.com"
                 required
                 className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 transition focus:border-[#102B7B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#102B7B]/20 dark:border-slate-800 dark:bg-slate-950/60 dark:text-white dark:placeholder-slate-500 dark:focus:border-[#4c6ef5] dark:focus:bg-slate-950 dark:focus:ring-[#4c6ef5]/20"
@@ -144,7 +164,9 @@ export default function SignInPage() {
         {/* Google Sign In Button */}
         <button
           type="button"
-          className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-200 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-800/80 dark:focus:ring-slate-800"
+          onClick={handleGoogleSignIn}
+          disabled={isGoogleLoading}
+          className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-200 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-800/80 dark:focus:ring-slate-800"
         >
           <svg className="h-4 w-4" viewBox="0 0 24 24">
             <path
@@ -164,7 +186,7 @@ export default function SignInPage() {
               fill="#EA4335"
             />
           </svg>
-          <span>Continue with Google</span>
+          <span>{isGoogleLoading ? "Redirecting..." : "Continue with Google"}</span>
         </button>
 
         {/* Bottom Sign Up Link */}

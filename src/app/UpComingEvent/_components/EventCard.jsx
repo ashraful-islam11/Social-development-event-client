@@ -1,5 +1,3 @@
-
- 
 'use client';
 
 import React, { useState, useMemo } from 'react';
@@ -27,10 +25,26 @@ const FILTER_CATEGORIES = [
   'Education',
 ];
 
+const parseEventDate = (dateStr) => {
+  if (!dateStr) return null;
+
+  // YYYY-MM-DD ফরম্যাট হলে লোকাল মিডনাইটে পার্স করা নিরাপদ
+  if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+    const [year, month, day] = dateStr.split('-').map(Number);
+    const localDate = new Date(year, month - 1, day, 0, 0, 0, 0);
+    return Number.isNaN(localDate.getTime()) ? null : localDate;
+  }
+
+  const parsed = new Date(dateStr);
+  if (Number.isNaN(parsed.getTime())) return null;
+  parsed.setHours(0, 0, 0, 0);
+  return parsed;
+};
+
 const formatEventDate = (dateStr) => {
   if (!dateStr) return 'Upcoming Date';
-  const parsed = new Date(`${dateStr}T00:00:00`);
-  if (Number.isNaN(parsed.getTime())) return dateStr;
+  const parsed = parseEventDate(dateStr);
+  if (!parsed) return dateStr;
 
   return new Intl.DateTimeFormat('en-US', {
     weekday: 'short',
@@ -44,7 +58,20 @@ const EventsExplorer = ({ result }) => {
   const [selectedType, setSelectedType] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const eventsList = result ;
+  // শুধু আজকের তারিখ বা তার পরের (upcoming/future) ইভেন্টগুলো রাখা হচ্ছে
+  const eventsList = useMemo(() => {
+    if (!Array.isArray(result)) return [];
+
+    const todayStart = new Date();
+    todayStart.setHours(0, 0, 0, 0);
+
+    return result.filter((event) => {
+      const eventDate = parseEventDate(event?.date);
+      // তারিখ না থাকলে বা আজকের/ভবিষ্যতের তারিখ হলে দেখাবে; অতীতের তারিখ হলে বাদ দেবে
+      if (!eventDate) return true;
+      return eventDate >= todayStart;
+    });
+  }, [result]);
 
   const filteredEvents = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -70,8 +97,6 @@ const EventsExplorer = ({ result }) => {
     setSelectedType('All');
     setSearchQuery('');
   };
-
-  console.log(result, 'ki disse ')
 
   return (
     <section className="w-full bg-slate-50/70 dark:bg-slate-950 text-slate-800 dark:text-slate-200 py-8 sm:py-10 transition-colors duration-200">
@@ -118,7 +143,6 @@ const EventsExplorer = ({ result }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredEvents.map((event, index) => {
               const eventKey = event?._id || event?.id || `${event?.title}-${index}`;
-              const eventHref = `/events/${event?._id || event?.id || ''}`;
               const organizerName =
                 event?.organizerName ||
                 (event?.organizerEmail ? event.organizerEmail.split('@')[0] : 'CivicCare Team');
@@ -130,36 +154,35 @@ const EventsExplorer = ({ result }) => {
                 >
                   {/* Thumbnail + Overlay Badges */}
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
-  {event?.thumbnail ? (
-    <>
-      <Image
-        fill
-        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        src={event.thumbnail}
-        alt={event?.title || 'Community Event'}
-        className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
-      />
-      {/* নিচের অংশের ব্যাজ স্পষ্ট দেখানোর জন্য সফট গ্রেডিয়েন্ট ওভারলে */}
-      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/15 to-transparent pointer-events-none" />
-    </>
-  ) : (
-    <div className="h-full w-full flex items-center justify-center text-xs text-slate-500">
-      No Thumbnail Available
-    </div>
-  )}
+                    {event?.thumbnail ? (
+                      <>
+                        <Image
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          src={event.thumbnail}
+                          alt={event?.title || 'Community Event'}
+                          className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/15 to-transparent pointer-events-none" />
+                      </>
+                    ) : (
+                      <div className="h-full w-full flex items-center justify-center text-xs text-slate-500">
+                        No Thumbnail Available
+                      </div>
+                    )}
 
-  {/* Top-Left Category Badge */}
-  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/95 dark:bg-slate-900/90 text-[#102B7B] dark:text-blue-400 border border-slate-200/80 dark:border-slate-700/80 shadow-sm backdrop-blur-md absolute top-3.5 left-3.5 z-10">
-    <Tag className="w-3 h-3 shrink-0" />
-    <span>{event?.type || 'Community'}</span>
-  </span>
+                    {/* Top-Left Category Badge */}
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/95 dark:bg-slate-900/90 text-[#102B7B] dark:text-blue-400 border border-slate-200/80 dark:border-slate-700/80 shadow-sm backdrop-blur-md absolute top-3.5 left-3.5 z-10">
+                      <Tag className="w-3 h-3 shrink-0" />
+                      <span>{event?.type || 'Community'}</span>
+                    </span>
 
-  {/* Bottom-Left Date Badge */}
-  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-950/80 text-white border border-white/15 backdrop-blur-md absolute bottom-3.5 left-3.5 z-10">
-    <Calendar className="w-3.5 h-3.5 text-blue-300 shrink-0" />
-    <span>{formatEventDate(event?.date)}</span>
-  </span>
-                    </div>
+                    {/* Bottom-Left Date Badge */}
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-950/80 text-white border border-white/15 backdrop-blur-md absolute bottom-3.5 left-3.5 z-10">
+                      <Calendar className="w-3.5 h-3.5 text-blue-300 shrink-0" />
+                      <span>{formatEventDate(event?.date)}</span>
+                    </span>
+                  </div>
 
                   {/* Card Body */}
                   <div className="flex flex-1 flex-col justify-between p-5 space-y-4">
@@ -189,7 +212,7 @@ const EventsExplorer = ({ result }) => {
                         href={`/UpComingEvent/${event._id}`}
                         className="w-full py-2.5 px-4 rounded-xl bg-[#102B7B] hover:bg-[#16389e] dark:bg-[#102B7B] dark:hover:bg-blue-700 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-sm shadow-[#102B7B]/20 transition-all duration-200"
                       >
-                        <span >View Event</span>
+                        <span>View Event</span>
                         <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                       </Link>
                     </div>
