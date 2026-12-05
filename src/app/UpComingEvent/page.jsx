@@ -2,11 +2,16 @@ import React from 'react';
 import Link from 'next/link';
 import { CalendarDays, PlusCircle } from 'lucide-react';
 import EventsExplorer from './_components/EventCard';
+import { useSession } from '@/lib/auth-client';
 
 const UpcomingEventsHeader = async  () => {
       const response = await fetch(`${process.env.NEXT_PUBLIC_SOCIAL_DEVELOPMENT_SERVER_BASE_URL}/socialEvent`,{cache: 'no-store'})
       const result = await response.json();
       console.log(result);
+
+      // user information : 
+     
+   
 
   return (
     <header className="w-full bg-slate-50/70 dark:bg-slate-950 text-slate-800 dark:text-slate-200 py-8 sm:py-10 transition-colors duration-200">

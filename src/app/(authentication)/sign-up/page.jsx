@@ -94,7 +94,7 @@ const RegisterPage = () => {
         if(data){
           toast.success('Account created successfully! Welcome to CivicCare.');
           console.log(data);
-          router.push('/')
+           router.push('/UpComingEvent')
           
 
         }

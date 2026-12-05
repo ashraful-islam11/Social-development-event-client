@@ -15,10 +15,18 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useSession } from '@/lib/auth-client';
 
 const CreateEventPage = () => {
+
   // আপনার Auth সিস্টেম (BetterAuth / Session) থেকে ইউজারের ইমেইল এখানে বসিয়ে দেবেন
-  const organizerEmail = 'kona@gmail.com';
+  const {data:session} = useSession()
+  const user = session?.user
+  console.log(user, 'use e ki ki asbe')
+  const organizerEmail = user?.email ;
+
+  const organizerInfo =[user?.name, user?.image] 
+  console.log(organizerInfo);
 
   // আজকের তারিখ YYYY-MM-DD ফরম্যাটে (ক্যালেন্ডারের min অ্যাট্রিবিউটের জন্য)
   const [todayStr, setTodayStr] = useState('');
@@ -114,8 +122,12 @@ const CreateEventPage = () => {
     try {
       const payload = {
         ...formData,
+        organizerName : user?.name, 
+        organizerImage: user?.image,
+
         organizerEmail,
         createdAt: new Date().toISOString(),
+
       };
 
       console.log('Submitting Event:', payload);

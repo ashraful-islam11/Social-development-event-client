@@ -5,23 +5,32 @@ import Link from "next/link";
 import { Mail, Lock, Eye, EyeOff, ArrowRight, HeartHandshake } from "lucide-react";
 import { signIn } from "@/lib/auth-client";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 export default function SignInPage() {
   const [showPassword, setShowPassword] = useState(false);
+  const router = useRouter()
 
   const handleSignIn = async (e)=> {
             e.preventDefault() 
 
           const formData = new FormData(e.target)
           const user = Object.fromEntries(formData.entries())
-          console.log(user);
+         
 
           const {data, error} = await signIn.email({
             ...user 
           })
 
           if(data){
-            toast.success(`welcome back ${user.name}`)
+            toast.success(`welcome back ${user.email}`)
+            console.log(data ,'ki dicche ei datay');
+            router.push('/UpComingEvent')
+          }
+
+          if(error){
+            toast.error('invalid email or password');
+            console.log(error);
           }
   }
 
