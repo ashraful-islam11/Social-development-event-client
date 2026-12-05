@@ -273,7 +273,7 @@ const RegisterPage = () => {
         <p className="mt-6 text-center text-xs sm:text-sm text-slate-600 dark:text-slate-400">
           Already have an account?{' '}
           <Link
-            href="/login"
+            href="/sign-in"
             className="font-semibold text-[#102B7B] dark:text-blue-400 hover:underline transition-colors"
           >
             Login here

@@ -75,7 +75,7 @@ export default function Navbar() {
     },
     {
       label: "Joined Events",
-      href: "/joined-events",
+      href: "/joinedEvent",
       icon: CalendarCheck2,
     },
   ];

@@ -18,17 +18,19 @@ const eventDetailsPage = async ({ params }) => {
     });
 
     return (
-        <div className="min-h-screen bg-[#f8fafc] py-8 px-4 sm:px-6 lg:px-8">
+        <div className="min-h-screen bg-background text-foreground py-8 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
             <div className="max-w-5xl mx-auto">
+                {/* Back Button */}
                 <Link 
-                    href="/upcoming-events" 
-                    className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-800 mb-6 transition-colors"
+                    href="/UpComingEvent" 
+                    className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground mb-6 transition-colors"
                 >
                     <ArrowLeft className="w-4 h-4" />
                     Back to Upcoming Events
                 </Link>
 
-                <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                {/* Main Card Container */}
+                <div className="bg-card text-card-foreground rounded-2xl shadow-sm border border-border overflow-hidden transition-colors duration-300">
                     {/* Hero Banner Section */}
                     <div className="relative h-[340px] sm:h-[400px] w-full">
                         <img
@@ -36,15 +38,17 @@ const eventDetailsPage = async ({ params }) => {
                             alt={result.title}
                             className="w-full h-full object-cover"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
 
+                        {/* Category Badge */}
                         <div className="absolute top-6 left-6">
-                            <span className="inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-sm text-slate-800 text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-sm">
-                                <Tag className="w-3.5 h-3.5 text-teal-600" />
+                            <span className="inline-flex items-center gap-1.5 bg-background/90 backdrop-blur-md text-foreground border border-border/50 text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-sm">
+                                <Tag className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
                                 {result.type}
                             </span>
                         </div>
 
+                        {/* Title & Meta Info */}
                         <div className="absolute bottom-6 left-6 right-6 text-white">
                             <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
                                 {result.title}

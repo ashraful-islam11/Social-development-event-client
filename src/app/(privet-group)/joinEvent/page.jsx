@@ -24,7 +24,7 @@ export default function JoinEventButton({ event, onVolunteerUpdate }) {
     // লগইন না থাকলে লগইন পেজে রিডাইরেক্ট
     if (!session?.user) {
       toast.info('Please sign in first to join this event.');
-      router.push(`/login?callbackUrl=${encodeURIComponent(pathname)}`);
+      router.push(`/sign-in?callbackUrl=${encodeURIComponent(pathname)}`);
       return;
     }
 
