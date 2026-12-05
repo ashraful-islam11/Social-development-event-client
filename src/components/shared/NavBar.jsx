@@ -70,7 +70,7 @@ export default function Navbar() {
     },
     {
       label: "Manage Events",
-      href: "/manage-events",
+      href: "/manage-Events",
       icon: FolderKanban,
     },
     {
