@@ -55,7 +55,8 @@ const EventActionBar = ({ event, volunteers, setVolunteers }) => {
                     }),
                 }
             );
-
+           
+           
             const data = await res.json();
 
             if (!res.ok) {
@@ -121,7 +122,7 @@ const EventActionBar = ({ event, volunteers, setVolunteers }) => {
 
                 {!isPending && isOrganizer ? (
                     <Link
-                        href={`/manage-events/${event._id}`}
+                        href={`/manage-Events`}
                         className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border transition-all shadow-xs"
                     >
                         <Settings className="w-4 h-4" />

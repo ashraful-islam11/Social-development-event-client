@@ -3,8 +3,9 @@ import FeaturedUpcomingBannerCard from "@/components/home/FeaturedUpcomingBanner
 import ImpactStories from "@/components/home/ImpactStories";
 import PlatformFeatures from "@/components/home/PlatformFeature";
 import SubscriptionSection from "@/components/home/Subscription";
-import FooterSection from "@/components/shared/Footer";
+
 import RecentUpcomingEventsSection from "@/components/shared/RecentUpcomingEventsSection";
+import FooterSection from "../components/shared/Footer";
 
 
 export default function Home() {
@@ -16,9 +17,8 @@ export default function Home() {
 
          <ImpactStories />
          <SubscriptionSection />
-     
-      
-      <FooterSection />
+          <FooterSection />
+        
         
      </div>
   );

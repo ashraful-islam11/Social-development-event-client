@@ -226,7 +226,7 @@ const EventsExplorer = ({ result }) => {
           <div className="flex flex-col items-center justify-center text-center py-16 px-4 rounded-2xl bg-white dark:bg-slate-900/80 border border-dashed border-slate-300 dark:border-slate-800 space-y-3">
             <CalendarX2 className="w-10 h-10 text-[#102B7B] dark:text-blue-400" />
             <h3 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
-              No matching events found
+              No  events found
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md">
               Try switching to another category pill or clearing your search keyword to view available drives.

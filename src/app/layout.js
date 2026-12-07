@@ -1,8 +1,12 @@
+import dns from 'node:dns';
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import Navbar from "@/components/shared/NavBar";
 import { Toaster } from "@/components/ui/sonner";
+import FooterSection from '@/components/shared/Footer';
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -35,7 +39,7 @@ export default function RootLayout({ children }) {
 
           <main>
             {children}
-           
+            <FooterSection />
           </main>
         
         
@@ -49,7 +53,9 @@ export default function RootLayout({ children }) {
           },
         }}
       />
+         
        
+        
         </ThemeProvider>
 
    
