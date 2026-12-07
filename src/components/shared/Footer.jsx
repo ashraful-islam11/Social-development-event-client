@@ -16,10 +16,10 @@ import { useEffect, useState } from 'react';
 
 const FooterSection = () => {
   const exploreLinks = [
-    { name: 'Upcoming Events', href: '/events', icon: Calendar },
-    { name: 'Create an Event', href: '/create-event', icon: PlusCircle },
-    { name: 'Manage My Events', href: '/manage-events', icon: LayoutDashboard },
-    { name: 'My Joined Events', href: '/joined-events', icon: CheckCircle2 },
+    { name: 'Upcoming Events', href: '/UpComingEvent', icon: Calendar },
+    { name: 'Create an Event', href: '/CreateEvent', icon: PlusCircle },
+    { name: 'Manage My Events', href: '/manage-Events', icon: LayoutDashboard },
+    { name: 'My Joined Events', href: '/joinedEvent', icon: CheckCircle2 },
   ];
 
   const activeCauses = [
